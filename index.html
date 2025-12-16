@@ -2,834 +2,492 @@
 <html lang="ja">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>焼肉計算シート</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>焼肉計算シート（共有対応版）</title>
     <style>
-        body {
-            font-family: 'メイリオ', Meiryo, -apple-system, BlinkMacSystemFont, sans-serif;
-            margin: 10px;
-            background-color: #f5f5f5;
-            font-size: 14px;
-        }
-        .container {
-            max-width: 100%;
-            margin: 0 auto;
-            background-color: white;
-            padding: 15px;
-            border-radius: 10px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-        }
-        h1 {
-            color: #d2691e;
-            text-align: center;
-            border-bottom: 3px solid #d2691e;
-            padding-bottom: 10px;
-            font-size: 18px;
-        }
-        .people-section {
-            background-color: #f0f8ff;
-            border: 3px solid #4169e1;
-            padding: 15px;
-            border-radius: 10px;
-            margin: 15px 0;
-        }
-        .people-section h3 {
-            color: #4169e1;
-            margin-top: 0;
-            font-size: 16px;
-        }
-        .share-section {
-            background-color: #e8f5e8;
-            border: 3px solid #28a745;
-            padding: 15px;
-            border-radius: 8px;
-            margin: 15px 0;
-        }
-        .share-section h4 {
-            color: #155724;
-            margin-top: 0;
-        }
-        .button-group {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin: 10px 0;
-        }
-        .share-button {
-            background-color: #28a745;
-            color: white;
-            border: none;
-            padding: 15px 20px;
-            border-radius: 8px;
-            cursor: pointer;
-            font-size: 16px;
-            min-height: 50px;
-            width: 100%;
-            font-weight: bold;
-        }
-        .share-button:hover {
-            background-color: #218838;
-        }
-        .add-button {
-            background-color: #007bff;
-            color: white;
-            border: none;
-            padding: 8px 12px;
-            border-radius: 5px;
-            cursor: pointer;
-            margin: 10px 0;
-            font-size: 12px;
-        }
-        .delete-button {
-            background-color: #dc3545;
-            color: white;
-            border: none;
-            padding: 4px 6px;
-            border-radius: 3px;
-            cursor: pointer;
-            font-size: 10px;
-            min-width: 40px;
-        }
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            margin: 10px 0;
-            font-size: 12px;
-            table-layout: fixed;
-        }
-        th, td {
-            border: 1px solid #ddd;
-            text-align: center;
-            padding: 6px 4px;
-            overflow: hidden;
-        }
-        
-        /* 肉類テーブルの列幅指定 */
-        #meatTable th:nth-child(1), #meatTable td:nth-child(1) {
-            width: 25%;
-            text-align: left;
-        }
-        #meatTable th:nth-child(2), #meatTable td:nth-child(2) {
-            width: 20%;
-        }
-        #meatTable th:nth-child(3), #meatTable td:nth-child(3) {
-            width: 20%;
-        }
-        #meatTable th:nth-child(4), #meatTable td:nth-child(4) {
-            width: 20%;
-        }
-        #meatTable th:nth-child(5), #meatTable td:nth-child(5) {
-            width: 15%;
-        }
-        
-        /* その他テーブルの列幅指定 */
-        #otherTable th:nth-child(1), #otherTable td:nth-child(1) {
-            width: 25%;
-            text-align: left;
-        }
-        #otherTable th:nth-child(2), #otherTable td:nth-child(2) {
-            width: 20%;
-        }
-        #otherTable th:nth-child(3), #otherTable td:nth-child(3) {
-            width: 20%;
-        }
-        #otherTable th:nth-child(4), #otherTable td:nth-child(4) {
-            width: 20%;
-        }
-        #otherTable th:nth-child(5), #otherTable td:nth-child(5) {
-            width: 15%;
-        }
-        th {
-            background-color: #f8f9fa;
-            color: #495057;
-            font-weight: bold;
-        }
-        .calc {
-            background-color: #e9ecef;
-            font-weight: bold;
-        }
-        .total {
-            background-color: #ffc107;
-            font-weight: bold;
-            font-size: 14px;
-        }
-        input[type="number"], input[type="text"] {
-            width: 100%;
-            border: 1px solid #ccc;
-            padding: 4px 2px;
-            border-radius: 3px;
-            font-size: 12px;
+        * {
+            margin: 0;
+            padding: 0;
             box-sizing: border-box;
         }
         
-        /* 種類名のテキスト入力フィールドを特別に調整 */
-        input[id^="meatName"], input[id^="otherName"] {
-            min-width: 80px;
-            font-size: 11px;
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', Meiryo, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 10px;
+            font-size: 16px;
         }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+        }
+        
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 25px;
+            font-size: 24px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #667eea;
+        }
+        
         .section {
-            margin: 20px 0;
+            margin-bottom: 25px;
             padding: 15px;
-            border: 2px solid #dee2e6;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 5px solid #667eea;
+        }
+        
+        .section-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .input-group {
+            margin-bottom: 15px;
+        }
+        
+        .input-row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+            gap: 10px;
+        }
+        
+        label {
+            font-weight: bold;
+            color: #555;
+            min-width: 80px;
+        }
+        
+        input[type="number"],
+        input[type="text"] {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid #ddd;
             border-radius: 8px;
-            background-color: #ffffff;
+            font-size: 16px;
+            transition: border-color 0.3s;
         }
         
-        /* テーブルコンテナーの改善 */
-        .table-container {
-            overflow-x: auto;
-            margin: 10px 0;
+        input:focus {
+            outline: none;
+            border-color: #667eea;
         }
         
-        /* モバイル用の調整 */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            font-size: 15px;
+        }
+        
+        th, td {
+            padding: 12px 8px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        th {
+            background: #667eea;
+            color: white;
+            font-weight: bold;
+            position: sticky;
+            top: 0;
+        }
+        
+        td input {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 15px;
+        }
+        
+        .total-row {
+            font-weight: bold;
+            background: #f0f0f0;
+            font-size: 16px;
+        }
+        
+        .total-row td {
+            padding: 15px 8px;
+            border-top: 2px solid #667eea;
+        }
+        
+        .summary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+        
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            font-size: 18px;
+        }
+        
+        .summary-item:last-child {
+            margin-bottom: 0;
+            padding-top: 12px;
+            border-top: 2px solid rgba(255,255,255,0.3);
+            font-size: 22px;
+            font-weight: bold;
+        }
+        
+        .share-button {
+            width: 100%;
+            padding: 18px;
+            background: #28a745;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 20px;
+            box-shadow: 0 4px 15px rgba(40, 167, 69, 0.4);
+            transition: all 0.3s;
+        }
+        
+        .share-button:active {
+            transform: scale(0.98);
+            box-shadow: 0 2px 10px rgba(40, 167, 69, 0.4);
+        }
+        
+        .url-display {
+            display: none;
+            margin-top: 15px;
+            padding: 15px;
+            background: #fff3cd;
+            border: 2px solid #ffc107;
+            border-radius: 8px;
+        }
+        
+        .url-display.show {
+            display: block;
+        }
+        
+        .url-text {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ffc107;
+            border-radius: 5px;
+            font-size: 14px;
+            word-break: break-all;
+            background: white;
+            color: #333;
+            font-family: monospace;
+        }
+        
+        .copy-instruction {
+            margin-top: 10px;
+            padding: 10px;
+            background: #d4edda;
+            border-left: 4px solid #28a745;
+            border-radius: 5px;
+            font-size: 14px;
+            color: #155724;
+        }
+        
+        .read-only-notice {
+            display: none;
+            background: #d4edda;
+            border-left: 5px solid #28a745;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            color: #155724;
+            font-weight: bold;
+            text-align: center;
+            font-size: 16px;
+        }
+        
+        .read-only-notice.show {
+            display: block;
+        }
+        
         @media (max-width: 600px) {
+            body {
+                padding: 5px;
+            }
+            
             .container {
-                padding: 10px;
-                margin: 5px;
+                padding: 15px;
             }
             
             h1 {
+                font-size: 20px;
+            }
+            
+            .section-title {
                 font-size: 16px;
             }
             
             table {
-                font-size: 11px;
+                font-size: 13px;
             }
             
             th, td {
-                padding: 4px 2px;
+                padding: 8px 5px;
             }
             
-            input[type="number"], input[type="text"] {
-                font-size: 11px;
-                padding: 2px 1px;
+            input[type="number"],
+            input[type="text"] {
+                padding: 10px 8px;
+                font-size: 15px;
             }
-            
-            .delete-button {
-                font-size: 9px;
-                padding: 2px 4px;
-                min-width: 35px;
-            }
-        }
-        .note {
-            background-color: #d1ecf1;
-            border: 1px solid #bee5eb;
-            padding: 15px;
-            border-radius: 5px;
-            margin: 20px 0;
-        }
-        .simple-instruction {
-            background-color: #fff3cd;
-            border: 1px solid #ffeaa7;
-            color: #856404;
-            padding: 15px;
-            border-radius: 5px;
-            margin: 10px 0;
-            font-size: 14px;
-        }
-        .share-result {
-            display: none;
-            background-color: #d4edda;
-            border: 1px solid #c3e6cb;
-            color: #155724;
-            padding: 15px;
-            border-radius: 5px;
-            margin: 10px 0;
-        }
-        .share-url {
-            background-color: white;
-            border: 1px solid #ccc;
-            padding: 10px;
-            border-radius: 3px;
-            font-family: monospace;
-            font-size: 12px;
-            word-break: break-all;
-            margin: 10px 0;
-            cursor: pointer;
-        }
-        .copy-btn {
-            background-color: #007bff;
-            color: white;
-            border: none;
-            padding: 8px 15px;
-            border-radius: 3px;
-            cursor: pointer;
-            font-size: 12px;
         }
     </style>
 </head>
 <body>
     <div class="container">
-        <h1>🥩 焼肉肉量・料金計算シート 🥩</h1>
+        <h1>🥩 焼肉計算シート</h1>
         
-        <div class="people-section">
-            <h3>👥 参加人数を入力してください（目安量計算用）</h3>
-            <table>
-                <tr>
-                    <th>区分</th>
-                    <th>人数</th>
-                    <th>一人当たり目安量</th>
-                    <th>目安必要量</th>
-                </tr>
-                <tr>
-                    <td>成人男性</td>
-                    <td><input type="number" id="menCount" value="11" min="0" onchange="calculateGuideline()"></td>
-                    <td>275g</td>
-                    <td id="menAmount">3,025g</td>
-                </tr>
-                <tr>
-                    <td>成人女性</td>
-                    <td><input type="number" id="womenCount" value="6" min="0" onchange="calculateGuideline()"></td>
-                    <td>175g</td>
-                    <td id="womenAmount">1,050g</td>
-                </tr>
-                <tr class="total">
-                    <td><strong>合計</strong></td>
-                    <td id="totalPeople"><strong>17人</strong></td>
-                    <td><strong>平均 240g</strong></td>
-                    <td id="totalGuideline"><strong>4,075g</strong></td>
-                </tr>
-            </table>
-            <p style="color: #666; font-size: 12px; margin-top: 10px;">
-                💡 この目安量は参考です。実際の肉量は下の計算表で自由に設定してください
-            </p>
+        <div class="read-only-notice" id="readOnlyNotice">
+            📊 共有データを表示中（閲覧専用）
         </div>
-
-        <div class="share-section">
-            <h4>🔗 他の人と共有</h4>
-            <div class="simple-instruction">
-                <strong>📱 共有方法：</strong><br>
-                1. 下のボタンを押す<br>
-                2. 表示される短縮URLをコピー<br>
-                3. LINEやメールで送信<br>
-                ※ GenSparkを使ってない人でも見れます
-            </div>
-            
-            <div class="button-group">
-                <button class="share-button" onclick="createPublicLink()">📱 誰でも見れるリンクを作成</button>
-            </div>
-            
-            <div id="shareResult" class="share-result">
-                <p><strong>✅ 共有リンクを作成しました！</strong></p>
-                <div id="shareUrl" class="share-url" onclick="copyUrl()"></div>
-                <button class="copy-btn" onclick="copyUrl()">📋 URLをコピー</button>
-                <p style="font-size: 12px; margin-top: 10px;">
-                    ※ このURLは誰でも開けて、同じ計算結果を見ることができます
-                </p>
-            </div>
-        </div>
-
+        
         <div class="section">
-            <h3>🥩 肉類・料金計算（完全自由入力）</h3>
-            <button class="add-button" onclick="addMeatRow()">➕ 肉の種類を追加</button>
-            <div class="table-container">
-                <table id="meatTable">
+            <div class="section-title">👥 参加人数</div>
+            <div class="input-row">
+                <label>男性：</label>
+                <input type="number" id="maleCount" value="11" min="0" oninput="calculate()">
+                <span>名</span>
+            </div>
+            <div class="input-row">
+                <label>女性：</label>
+                <input type="number" id="femaleCount" value="6" min="0" oninput="calculate()">
+                <span>名</span>
+            </div>
+        </div>
+        
+        <div class="section">
+            <div class="section-title">🥩 肉の内訳</div>
+            <table id="meatTable">
+                <thead>
                     <tr>
-                        <th>部位・肉の種類</th>
-                        <th>数量</th>
-                        <th>100g当たり単価</th>
-                        <th>料金</th>
-                        <th>操作</th>
+                        <th style="width: 30%;">種類・品目</th>
+                        <th style="width: 22%;">金額（円）</th>
+                        <th style="width: 22%;">量（g）</th>
+                        <th style="width: 26%;">小計（円）</th>
                     </tr>
-                    <tr id="meat1">
-                        <td class="input"><input type="text" id="meatName1" value="カルビ" onchange="calculate()"></td>
-                        <td class="input"><input type="number" id="meatAmount1" value="1200" min="0" onchange="calculate()">g</td>
-                        <td class="input"><input type="number" id="meatPrice1" value="680" onchange="calculate()">円</td>
-                        <td class="calc" id="meatCost1">8,160円</td>
-                        <td><button class="delete-button" onclick="deleteMeatRow('meat1')">削除</button></td>
-                    </tr>
-                    <tr id="meat2">
-                        <td class="input"><input type="text" id="meatName2" value="ロース" onchange="calculate()"></td>
-                        <td class="input"><input type="number" id="meatAmount2" value="1000" min="0" onchange="calculate()">g</td>
-                        <td class="input"><input type="number" id="meatPrice2" value="580" onchange="calculate()">円</td>
-                        <td class="calc" id="meatCost2">5,800円</td>
-                        <td><button class="delete-button" onclick="deleteMeatRow('meat2')">削除</button></td>
-                    </tr>
-                    <tr id="meat3">
-                        <td class="input"><input type="text" id="meatName3" value="牛タン" onchange="calculate()"></td>
-                        <td class="input"><input type="number" id="meatAmount3" value="800" min="0" onchange="calculate()">g</td>
-                        <td class="input"><input type="number" id="meatPrice3" value="1200" onchange="calculate()">円</td>
-                        <td class="calc" id="meatCost3">9,600円</td>
-                        <td><button class="delete-button" onclick="deleteMeatRow('meat3')">削除</button></td>
-                    </tr>
-                    <tr id="meat4">
-                        <td class="input"><input type="text" id="meatName4" value="豚バラ" onchange="calculate()"></td>
-                        <td class="input"><input type="number" id="meatAmount4" value="600" min="0" onchange="calculate()">g</td>
-                        <td class="input"><input type="number" id="meatPrice4" value="380" onchange="calculate()">円</td>
-                        <td class="calc" id="meatCost4">2,280円</td>
-                        <td><button class="delete-button" onclick="deleteMeatRow('meat4')">削除</button></td>
-                    </tr>
-                    <tr id="meat5">
-                        <td class="input"><input type="text" id="meatName5" value="鶏肉" onchange="calculate()"></td>
-                        <td class="input"><input type="number" id="meatAmount5" value="400" min="0" onchange="calculate()">g</td>
-                        <td class="input"><input type="number" id="meatPrice5" value="280" onchange="calculate()">円</td>
-                        <td class="calc" id="meatCost5">1,120円</td>
-                        <td><button class="delete-button" onclick="deleteMeatRow('meat5')">削除</button></td>
-                    </tr>
-                    <tr class="total">
-                        <td><strong>肉類合計</strong></td>
-                        <td id="meatTotalAmount"><strong>4,000g</strong></td>
-                        <td><strong>-</strong></td>
-                        <td id="meatTotalCost"><strong>26,960円</strong></td>
-                        <td><strong>-</strong></td>
-                    </tr>
-                </table>
-            </div>
-        </div>
-
-        <div class="section">
-            <h3>🥬 その他食材・飲み物</h3>
-            <button class="add-button" onclick="addOtherRow()">➕ 食材を追加</button>
-            <div class="table-container">
-                <table id="otherTable">
+                </thead>
+                <tbody id="meatBody">
                     <tr>
-                        <th>品目</th>
-                        <th>数量</th>
-                        <th>単価</th>
-                        <th>料金</th>
-                        <th>操作</th>
+                        <td><input type="text" value="ロース" oninput="calculate()"></td>
+                        <td><input type="number" value="850" min="0" oninput="calculate()"></td>
+                        <td><input type="number" value="1000" min="0" oninput="calculate()"></td>
+                        <td class="subtotal">8,500</td>
                     </tr>
-                    <tr id="other1">
-                        <td class="input"><input type="text" id="otherName1" value="野菜セット" onchange="calculate()"></td>
-                        <td class="input"><input type="number" id="otherAmount1" value="2" min="0" onchange="calculate()">個</td>
-                        <td class="input"><input type="number" id="otherPrice1" value="800" onchange="calculate()">円</td>
-                        <td class="calc" id="otherCost1">1,600円</td>
-                        <td><button class="delete-button" onclick="deleteOtherRow('other1')">削除</button></td>
+                    <tr>
+                        <td><input type="text" value="アバラ" oninput="calculate()"></td>
+                        <td><input type="number" value="590" min="0" oninput="calculate()"></td>
+                        <td><input type="number" value="800" min="0" oninput="calculate()"></td>
+                        <td class="subtotal">4,720</td>
                     </tr>
-                    <tr id="other2">
-                        <td class="input"><input type="text" id="otherName2" value="ご飯" onchange="calculate()"></td>
-                        <td class="input"><input type="number" id="otherAmount2" value="17" min="0" onchange="calculate()">個</td>
-                        <td class="input"><input type="number" id="otherPrice2" value="200" onchange="calculate()">円</td>
-                        <td class="calc" id="otherCost2">3,400円</td>
-                        <td><button class="delete-button" onclick="deleteOtherRow('other2')">削除</button></td>
+                    <tr>
+                        <td><input type="text" value="赤身" oninput="calculate()"></td>
+                        <td><input type="number" value="540" min="0" oninput="calculate()"></td>
+                        <td><input type="number" value="1700" min="0" oninput="calculate()"></td>
+                        <td class="subtotal">9,180</td>
                     </tr>
-                    <tr id="other3">
-                        <td class="input"><input type="text" id="otherName3" value="飲み物" onchange="calculate()"></td>
-                        <td class="input"><input type="number" id="otherAmount3" value="20" min="0" onchange="calculate()">個</td>
-                        <td class="input"><input type="number" id="otherPrice3" value="150" onchange="calculate()">円</td>
-                        <td class="calc" id="otherCost3">3,000円</td>
-                        <td><button class="delete-button" onclick="deleteOtherRow('other3')">削除</button></td>
+                    <tr>
+                        <td><input type="text" value="上ホルモン" oninput="calculate()"></td>
+                        <td><input type="number" value="380" min="0" oninput="calculate()"></td>
+                        <td><input type="number" value="500" min="0" oninput="calculate()"></td>
+                        <td class="subtotal">1,900</td>
                     </tr>
-                    <tr id="other4">
-                        <td class="input"><input type="text" id="otherName4" value="調味料・タレ" onchange="calculate()"></td>
-                        <td class="input"><input type="number" id="otherAmount4" value="1" min="0" onchange="calculate()">個</td>
-                        <td class="input"><input type="number" id="otherPrice4" value="500" onchange="calculate()">円</td>
-                        <td class="calc" id="otherCost4">500円</td>
-                        <td><button class="delete-button" onclick="deleteOtherRow('other4')">削除</button></td>
+                    <tr>
+                        <td><input type="text" value="ハチノス" oninput="calculate()"></td>
+                        <td><input type="number" value="300" min="0" oninput="calculate()"></td>
+                        <td><input type="number" value="500" min="0" oninput="calculate()"></td>
+                        <td class="subtotal">1,500</td>
                     </tr>
-                    <tr class="total">
-                        <td><strong>その他合計</strong></td>
-                        <td><strong>-</strong></td>
-                        <td><strong>-</strong></td>
-                        <td id="otherTotalCost"><strong>8,500円</strong></td>
-                        <td><strong>-</strong></td>
-                    </tr>
-                </table>
-            </div>
-        </div>
-
-        <div class="section">
-            <h3>💰 総合計</h3>
-            <table>
-                <tr class="total">
-                    <td><strong>総額</strong></td>
-                    <td id="grandTotal"><strong>35,460円</strong></td>
-                </tr>
-                <tr class="total">
-                    <td><strong>一人当たり</strong></td>
-                    <td id="perPerson"><strong>2,086円</strong></td>
-                </tr>
+                </tbody>
             </table>
         </div>
-
-        <div class="note">
-            <h4>📝 使い方</h4>
-            <ul>
-                <li><strong>🔗 共有:</strong> 「誰でも見れるリンクを作成」→ URLをコピー → LINEやメールで送信</li>
-                <li><strong>💰 計算:</strong> 数量と単価を入力すると自動で計算されます</li>
-                <li><strong>➕ 追加:</strong> 「肉の種類を追加」「食材を追加」で項目を増やせます</li>
-            </ul>
+        
+        <div class="summary">
+            <div class="summary-item">
+                <span>🥩 肉の総量：</span>
+                <span id="totalMeat">4,500 g</span>
+            </div>
+            <div class="summary-item">
+                <span>💰 合計金額：</span>
+                <span id="totalPrice">25,800 円</span>
+            </div>
+            <div class="summary-item">
+                <span>👤 一人当たり：</span>
+                <span id="pricePerPerson">1,518 円</span>
+            </div>
+        </div>
+        
+        <button class="share-button" onclick="generateShareUrl()">
+            🔗 共有リンクを作成
+        </button>
+        
+        <div class="url-display" id="urlDisplay">
+            <div style="font-weight: bold; margin-bottom: 10px; color: #856404;">
+                📋 共有用URL
+            </div>
+            <textarea class="url-text" id="urlText" readonly></textarea>
+            <div class="copy-instruction">
+                <strong>📱 iPhone:</strong> URL欄を長押し → 「すべてを選択」→「コピー」<br>
+                <strong>💻 PC:</strong> URL欄をクリック → Ctrl+C（またはCmd+C）でコピー
+            </div>
         </div>
     </div>
-
+    
     <script>
-        let meatRowCounter = 5;
-        let otherRowCounter = 4;
-        let currentShareUrl = '';
-        
-        // 目安量計算
-        function calculateGuideline() {
-            const menCount = parseInt(document.getElementById('menCount').value) || 0;
-            const womenCount = parseInt(document.getElementById('womenCount').value) || 0;
-            const totalPeople = menCount + womenCount;
-            
-            const menAmount = menCount * 275;
-            const womenAmount = womenCount * 175;
-            const totalAmount = menAmount + womenAmount;
-            
-            document.getElementById('menAmount').textContent = menAmount.toLocaleString() + 'g';
-            document.getElementById('womenAmount').textContent = womenAmount.toLocaleString() + 'g';
-            document.getElementById('totalPeople').innerHTML = '<strong>' + totalPeople + '人</strong>';
-            document.getElementById('totalGuideline').innerHTML = '<strong>' + totalAmount.toLocaleString() + 'g</strong>';
-            
+        // 初期化
+        window.addEventListener('DOMContentLoaded', function() {
+            loadFromUrl();
             calculate();
-        }
+        });
         
-        // 全体計算
+        // URL変更時に自動保存
         function calculate() {
-            // 肉類計算
-            let meatTotalAmount = 0;
-            let meatTotalCost = 0;
-            const meatTable = document.getElementById('meatTable');
-            const meatRows = meatTable.querySelectorAll('tr[id^="meat"]');
+            // 合計計算
+            const rows = document.querySelectorAll('#meatBody tr');
+            let totalMeat = 0;
+            let totalPrice = 0;
             
-            meatRows.forEach(row => {
-                const id = row.id.replace('meat', '');
-                const amount = parseFloat(document.getElementById('meatAmount' + id).value) || 0;
-                const price = parseFloat(document.getElementById('meatPrice' + id).value) || 0;
-                const cost = Math.round((amount / 100) * price);
+            rows.forEach(row => {
+                const inputs = row.querySelectorAll('input');
+                const price = parseFloat(inputs[1].value) || 0;
+                const amount = parseFloat(inputs[2].value) || 0;
+                const subtotal = price * amount / 100;
                 
-                document.getElementById('meatCost' + id).textContent = cost.toLocaleString() + '円';
-                meatTotalAmount += amount;
-                meatTotalCost += cost;
+                row.querySelector('.subtotal').textContent = subtotal.toLocaleString('ja-JP');
+                totalMeat += amount;
+                totalPrice += subtotal;
             });
             
-            // その他計算
-            let otherTotalCost = 0;
-            const otherTable = document.getElementById('otherTable');
-            const otherRows = otherTable.querySelectorAll('tr[id^="other"]');
+            // 人数取得
+            const maleCount = parseInt(document.getElementById('maleCount').value) || 0;
+            const femaleCount = parseInt(document.getElementById('femaleCount').value) || 0;
+            const totalPeople = maleCount + femaleCount;
             
-            otherRows.forEach(row => {
-                const id = row.id.replace('other', '');
-                const amount = parseFloat(document.getElementById('otherAmount' + id).value) || 0;
-                const price = parseFloat(document.getElementById('otherPrice' + id).value) || 0;
-                const cost = amount * price;
-                
-                document.getElementById('otherCost' + id).textContent = cost.toLocaleString() + '円';
-                otherTotalCost += cost;
-            });
+            // 表示更新
+            document.getElementById('totalMeat').textContent = totalMeat.toLocaleString('ja-JP') + ' g';
+            document.getElementById('totalPrice').textContent = Math.round(totalPrice).toLocaleString('ja-JP') + ' 円';
             
-            // 合計更新
-            document.getElementById('meatTotalAmount').innerHTML = '<strong>' + meatTotalAmount.toLocaleString() + 'g</strong>';
-            document.getElementById('meatTotalCost').innerHTML = '<strong>' + meatTotalCost.toLocaleString() + '円</strong>';
-            document.getElementById('otherTotalCost').innerHTML = '<strong>' + otherTotalCost.toLocaleString() + '円</strong>';
-            
-            const grandTotal = meatTotalCost + otherTotalCost;
-            const totalPeople = (parseInt(document.getElementById('menCount').value) || 0) + (parseInt(document.getElementById('womenCount').value) || 0);
-            const perPerson = totalPeople > 0 ? Math.round(grandTotal / totalPeople) : 0;
-            
-            document.getElementById('grandTotal').innerHTML = '<strong>' + grandTotal.toLocaleString() + '円</strong>';
-            document.getElementById('perPerson').innerHTML = '<strong>' + perPerson.toLocaleString() + '円</strong>';
-        }
-        
-        // **誰でも見れる公開リンク作成**
-        function createPublicLink() {
-            try {
-                // 現在のデータを取得
-                const data = getAllData();
-                const dataString = JSON.stringify(data);
-                
-                // データをBase64エンコード
-                const encodedData = btoa(encodeURIComponent(dataString));
-                
-                // 短縮URL風に見せるためのランダムID生成
-                const shortId = Math.random().toString(36).substr(2, 8);
-                
-                // 現在のページのURLを取得
-                let baseUrl = window.location.href.split('#')[0];
-                
-                // 公開用のURLを作成（短く見せる）
-                currentShareUrl = baseUrl + '#view=' + shortId + '&data=' + encodedData;
-                
-                // 結果を表示
-                document.getElementById('shareUrl').textContent = currentShareUrl;
-                document.getElementById('shareResult').style.display = 'block';
-                
-                // スクロールして見えるように
-                document.getElementById('shareResult').scrollIntoView({ behavior: 'smooth', block: 'center' });
-                
-                alert('✅ 誰でも見れる共有リンクを作成しました！\n\n下に表示されたURLをコピーしてLINEやメールで送信してください。\nGenSparkを使っていない人でも開けます。');
-                
-            } catch (error) {
-                console.error('リンク作成エラー:', error);
-                alert('❌ リンクの作成に失敗しました。ページを更新して再試行してください。');
+            if (totalPeople > 0) {
+                const pricePerPerson = Math.round(totalPrice / totalPeople);
+                document.getElementById('pricePerPerson').textContent = pricePerPerson.toLocaleString('ja-JP') + ' 円';
+            } else {
+                document.getElementById('pricePerPerson').textContent = '- 円';
             }
+            
+            // 自動的にURLを更新（共有用）
+            updateUrl();
         }
         
-        // **URLコピー機能**
-        function copyUrl() {
-            // テキストエリアを使った確実なコピー
-            const textArea = document.createElement('textarea');
-            textArea.value = currentShareUrl;
-            textArea.style.position = 'fixed';
-            textArea.style.left = '-9999px';
-            document.body.appendChild(textArea);
-            
-            try {
-                textArea.select();
-                textArea.setSelectionRange(0, 99999);
-                const successful = document.execCommand('copy');
-                
-                if (successful) {
-                    alert('📋 URLをコピーしました！\n\nLINEやメールに貼り付けて送信してください。');
-                } else {
-                    throw new Error('コピー失敗');
-                }
-            } catch (err) {
-                // 手動コピーの案内
-                prompt('以下のURLをコピーしてください:', currentShareUrl);
-            } finally {
-                document.body.removeChild(textArea);
-            }
+        // データをURLに保存
+        function updateUrl() {
+            const data = collectData();
+            const encoded = btoa(encodeURIComponent(JSON.stringify(data)));
+            const newUrl = window.location.origin + window.location.pathname + '#' + encoded;
+            window.history.replaceState(null, '', newUrl);
         }
         
-        // URLからデータを読み込み（閲覧専用）
-        function loadFromUrl() {
-            const hash = window.location.hash.substring(1);
-            if (hash.includes('view=') && hash.includes('data=')) {
-                try {
-                    // データ部分を抽出
-                    const dataMatch = hash.match(/data=([^&]+)/);
-                    if (dataMatch) {
-                        const encodedData = dataMatch[1];
-                        const decodedData = decodeURIComponent(atob(encodedData));
-                        const data = JSON.parse(decodedData);
-                        
-                        loadDataFromObject(data);
-                        
-                        // 閲覧専用モードに変更
-                        makeReadOnly();
-                        
-                        console.log('共有データの読み込み成功');
-                    }
-                } catch (e) {
-                    console.error('共有データの読み込みエラー:', e);
-                }
-            }
-        }
-        
-        // **閲覧専用モードに変更**
-        function makeReadOnly() {
-            // タイトルを変更
-            document.querySelector('h1').textContent = '🥩 焼肉計算結果（共有データ）🥩';
-            
-            // 共有セクションを非表示
-            document.querySelector('.share-section').style.display = 'none';
-            
-            // 入力フィールドを読み取り専用に
-            const inputs = document.querySelectorAll('input');
-            inputs.forEach(input => {
-                input.disabled = true;
-                input.style.backgroundColor = '#f8f9fa';
-            });
-            
-            // ボタンを非表示
-            const buttons = document.querySelectorAll('button');
-            buttons.forEach(button => {
-                button.style.display = 'none';
-            });
-            
-            // 閲覧専用の注意書きを追加
-            const readOnlyNote = document.createElement('div');
-            readOnlyNote.innerHTML = `
-                <div style="background-color: #d1ecf1; border: 1px solid #bee5eb; padding: 15px; border-radius: 5px; margin: 20px 0;">
-                    <h4>📖 共有データを表示中</h4>
-                    <p>これは共有された計算結果です。データの変更はできません。<br>
-                    自分で計算したい場合は、新しくページを開いてください。</p>
-                </div>
-            `;
-            document.querySelector('.container').insertBefore(readOnlyNote, document.querySelector('.people-section'));
-        }
-        
-        // 全データ取得
-        function getAllData() {
+        // 現在のデータを収集
+        function collectData() {
             const data = {
-                peopleData: {
-                    men: document.getElementById('menCount').value,
-                    women: document.getElementById('womenCount').value
-                },
-                meatRows: [],
-                otherRows: [],
-                meatRowCounter: meatRowCounter,
-                otherRowCounter: otherRowCounter
+                male: parseInt(document.getElementById('maleCount').value) || 0,
+                female: parseInt(document.getElementById('femaleCount').value) || 0,
+                meats: []
             };
             
-            // 肉類データ収集
-            const meatTable = document.getElementById('meatTable');
-            const meatRows = meatTable.querySelectorAll('tr[id^="meat"]');
-            meatRows.forEach(row => {
-                const id = row.id.replace('meat', '');
-                const nameElement = document.getElementById('meatName' + id);
-                const amountElement = document.getElementById('meatAmount' + id);
-                const priceElement = document.getElementById('meatPrice' + id);
-                
-                if (nameElement && amountElement && priceElement) {
-                    data.meatRows.push({
-                        id: row.id,
-                        name: nameElement.value || '',
-                        amount: amountElement.value || '0',
-                        price: priceElement.value || '0'
-                    });
-                }
-            });
-            
-            // その他データ収集
-            const otherTable = document.getElementById('otherTable');
-            const otherRows = otherTable.querySelectorAll('tr[id^="other"]');
-            otherRows.forEach(row => {
-                const id = row.id.replace('other', '');
-                const nameElement = document.getElementById('otherName' + id);
-                const amountElement = document.getElementById('otherAmount' + id);
-                const priceElement = document.getElementById('otherPrice' + id);
-                
-                if (nameElement && amountElement && priceElement) {
-                    data.otherRows.push({
-                        id: row.id,
-                        name: nameElement.value || '',
-                        amount: amountElement.value || '0',
-                        price: priceElement.value || '0'
-                    });
-                }
+            const rows = document.querySelectorAll('#meatBody tr');
+            rows.forEach(row => {
+                const inputs = row.querySelectorAll('input');
+                data.meats.push({
+                    name: inputs[0].value,
+                    price: parseFloat(inputs[1].value) || 0,
+                    amount: parseFloat(inputs[2].value) || 0
+                });
             });
             
             return data;
         }
         
-        // データオブジェクトから読み込み
-        function loadDataFromObject(data) {
+        // URLからデータを読み込み
+        function loadFromUrl() {
+            const hash = window.location.hash.substring(1);
+            if (!hash) return;
+            
             try {
-                // 人数データを復元
-                if (data.peopleData) {
-                    document.getElementById('menCount').value = data.peopleData.men || 0;
-                    document.getElementById('womenCount').value = data.peopleData.women || 0;
-                }
+                const decoded = JSON.parse(decodeURIComponent(atob(hash)));
                 
-                // 既存の行をクリア
-                clearAllRows();
+                // 人数設定
+                document.getElementById('maleCount').value = decoded.male || 11;
+                document.getElementById('femaleCount').value = decoded.female || 6;
                 
-                // カウンターを復元
-                meatRowCounter = data.meatRowCounter || 5;
-                otherRowCounter = data.otherRowCounter || 4;
+                // 肉データ設定
+                const tbody = document.getElementById('meatBody');
+                tbody.innerHTML = '';
                 
-                // 肉類データを復元
-                if (data.meatRows && Array.isArray(data.meatRows)) {
-                    data.meatRows.forEach(row => {
-                        const num = row.id.replace('meat', '');
-                        addMeatRowWithData(num, row.name || '', row.amount || '0', row.price || '0');
-                    });
-                }
+                decoded.meats.forEach(meat => {
+                    const row = tbody.insertRow();
+                    row.innerHTML = `
+                        <td><input type="text" value="${meat.name}" oninput="calculate()"></td>
+                        <td><input type="number" value="${meat.price}" min="0" oninput="calculate()"></td>
+                        <td><input type="number" value="${meat.amount}" min="0" oninput="calculate()"></td>
+                        <td class="subtotal">0</td>
+                    `;
+                });
                 
-                // その他食材データを復元
-                if (data.otherRows && Array.isArray(data.otherRows)) {
-                    data.otherRows.forEach(row => {
-                        const num = row.id.replace('other', '');
-                        addOtherRowWithData(num, row.name || '', row.amount || '0', row.price || '0');
-                    });
-                }
+                // 共有データ表示中の通知を表示
+                document.getElementById('readOnlyNotice').classList.add('show');
                 
-                calculateGuideline();
             } catch (e) {
-                console.error('データ読み込みエラー:', e);
+                console.error('URLデータの読み込みに失敗:', e);
             }
         }
         
-        // 初期化時の処理
-        window.onload = function() {
-            calculateGuideline();
+        // 共有リンク作成
+        function generateShareUrl() {
+            const data = collectData();
+            const encoded = btoa(encodeURIComponent(JSON.stringify(data)));
+            const shareUrl = window.location.origin + window.location.pathname + '#' + encoded;
             
-            // 共有データの読み込みをチェック
-            loadFromUrl();
+            // URL表示エリアを表示
+            const urlDisplay = document.getElementById('urlDisplay');
+            const urlText = document.getElementById('urlText');
             
-            calculateGuideline();
-        };
-        
-        // 肉類行追加
-        function addMeatRow() {
-            meatRowCounter++;
-            const table = document.getElementById('meatTable');
-            const newRow = table.insertRow(table.rows.length - 1);
-            newRow.id = 'meat' + meatRowCounter;
-            newRow.innerHTML = `
-                <td class="input"><input type="text" id="meatName${meatRowCounter}" placeholder="部位名" onchange="calculate()"></td>
-                <td class="input"><input type="number" id="meatAmount${meatRowCounter}" value="0" min="0" onchange="calculate()">g</td>
-                <td class="input"><input type="number" id="meatPrice${meatRowCounter}" value="0" onchange="calculate()">円</td>
-                <td class="calc" id="meatCost${meatRowCounter}">0円</td>
-                <td><button class="delete-button" onclick="deleteMeatRow('meat${meatRowCounter}')">削除</button></td>
-            `;
-            calculate();
-        }
-        
-        // 肉類行削除
-        function deleteMeatRow(rowId) {
-            const row = document.getElementById(rowId);
-            if (row) {
-                row.remove();
-                calculate();
+            urlText.value = shareUrl;
+            urlDisplay.classList.add('show');
+            
+            // 自動選択
+            urlText.select();
+            urlText.setSelectionRange(0, 99999); // モバイル対応
+            
+            // クリップボードにコピー試行
+            try {
+                document.execCommand('copy');
+                alert('✅ 共有URLがクリップボードにコピーされました！\n\nこのURLを相手に送信してください。');
+            } catch (e) {
+                alert('📋 URLが表示されました！\n\n上記のURL欄からコピーして相手に送信してください。');
             }
-        }
-        
-        // その他行追加
-        function addOtherRow() {
-            otherRowCounter++;
-            const table = document.getElementById('otherTable');
-            const newRow = table.insertRow(table.rows.length - 1);
-            newRow.id = 'other' + otherRowCounter;
-            newRow.innerHTML = `
-                <td class="input"><input type="text" id="otherName${otherRowCounter}" placeholder="品目名" onchange="calculate()"></td>
-                <td class="input"><input type="number" id="otherAmount${otherRowCounter}" value="0" min="0" onchange="calculate()">個</td>
-                <td class="input"><input type="number" id="otherPrice${otherRowCounter}" value="0" onchange="calculate()">円</td>
-                <td class="calc" id="otherCost${otherRowCounter}">0円</td>
-                <td><button class="delete-button" onclick="deleteOtherRow('other${otherRowCounter}')">削除</button></td>
-            `;
-            calculate();
-        }
-        
-        // その他行削除
-        function deleteOtherRow(rowId) {
-            const row = document.getElementById(rowId);
-            if (row) {
-                row.remove();
-                calculate();
-            }
-        }
-        
-        // 全行クリア
-        function clearAllRows() {
-            const meatTable = document.getElementById('meatTable');
-            const meatRows = meatTable.querySelectorAll('tr[id^="meat"]');
-            meatRows.forEach(row => row.remove());
             
-            const otherTable = document.getElementById('otherTable');
-            const otherRows = otherTable.querySelectorAll('tr[id^="other"]');
-            otherRows.forEach(row => row.remove());
-        }
-        
-        // データ付きで肉類行追加
-        function addMeatRowWithData(num, name, amount, price) {
-            const table = document.getElementById('meatTable');
-            const newRow = table.insertRow(table.rows.length - 1);
-            newRow.id = 'meat' + num;
-            newRow.innerHTML = `
-                <td class="input"><input type="text" id="meatName${num}" value="${name}" onchange="calculate()"></td>
-                <td class="input"><input type="number" id="meatAmount${num}" value="${amount}" min="0" onchange="calculate()">g</td>
-                <td class="input"><input type="number" id="meatPrice${num}" value="${price}" onchange="calculate()">円</td>
-                <td class="calc" id="meatCost${num}">0円</td>
-                <td><button class="delete-button" onclick="deleteMeatRow('meat${num}')">削除</button></td>
-            `;
-        }
-        
-        // データ付きでその他行追加
-        function addOtherRowWithData(num, name, amount, price) {
-            const table = document.getElementById('otherTable');
-            const newRow = table.insertRow(table.rows.length - 1);
-            newRow.id = 'other' + num;
-            newRow.innerHTML = `
-                <td class="input"><input type="text" id="otherName${num}" value="${name}" onchange="calculate()"></td>
-                <td class="input"><input type="number" id="otherAmount${num}" value="${amount}" min="0" onchange="calculate()"></td>
-                <td class="input"><input type="number" id="otherPrice${num}" value="${price}" onchange="calculate()">円</td>
-                <td class="calc" id="otherCost${num}">0円</td>
-                <td><button class="delete-button" onclick="deleteOtherRow('other${num}')">削除</button></td>
-            `;
+            // スクロール
+            urlDisplay.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         }
     </script>
 </body>
